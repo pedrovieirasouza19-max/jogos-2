@@ -96,10 +96,10 @@ const DESAFIOS = [
       { linha: 7, coluna: 2, tipo: "R", cor: "branca" }, // Rei branco (c1)
       { linha: 0, coluna: 7, tipo: "r", cor: "preta" },  // Rei preto no canto (h8)
       { linha: 1, coluna: 6, tipo: "p", cor: "preta" },  // Peão preto (g7)
-      { linha: 3, coluna: 4, tipo: "B", cor: "branca" }, // Bispo branco mirando h8 (e5)
+      { linha: 4, coluna: 4, tipo: "B", cor: "branca" }, // Bispo branco na diagonal exata de h7 (e4)
       { linha: 3, coluna: 7, tipo: "D", cor: "branca" }  // Dama branca (h5)
     ],
-    // Jogada certa: Dama (3,7) sobe para (1,7) dando mate protegida pelo Bispo em (3,4)
+    // Jogada certa: Dama (3,7) sobe para (1,7) dando mate protegida pelo Bispo em (4,4)
     origemCerta: { linha: 3, coluna: 7 },
     destinoCerto: { linha: 1, coluna: 7 },
     explicacaoAcerto: "Sensacional! A Dama entrou ao lado do Rei preto protegida pelo Bispo na diagonal. Xeque-mate!",
