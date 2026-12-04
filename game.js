@@ -437,3 +437,4 @@ function executarJogadaBot() {
       if (nota > maiorNota) {
         maiorNota = nota;
         mel
+        
