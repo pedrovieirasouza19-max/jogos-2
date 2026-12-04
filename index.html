@@ -24,7 +24,7 @@
 
           <div class="status-item" aria-label="Vidas restantes">
             <span class="rotulo">Vidas</span>
-            <strong id="texto-vidas" class="coracoes">❤️❤️❤️</strong>
+            <strong id="texto-vidas" class="coracoes">3 / 3 ❤️❤️❤️</strong>
           </div>
 
           <button id="btn-tema" class="btn-secundario" type="button" aria-label="Alternar tema claro e escuro">
@@ -55,6 +55,27 @@
 
       <!-- Tela final de vitória ou derrota -->
       <section id="tela-final" class="tela-final oculto" aria-live="polite">
+        <!-- Imagem de coração cinza que aparece quando perde todas as vidas -->
+        <div id="imagem-coracao-cinza" class="imagem-derrota oculto" aria-hidden="true">
+          <svg viewBox="0 0 120 110" width="96" height="88">
+            <path
+              d="M60 98 C60 98 12 68 12 34 C12 18 24 8 38 8 C48 8 56 14 60 22 C64 14 72 8 82 8 C96 8 108 18 108 34 C108 68 60 98 60 98 Z"
+              fill="#8e8e93"
+              stroke="#5c5c60"
+              stroke-width="4"
+            />
+            <!-- Rachadura no meio do coração cinza -->
+            <polyline
+              points="60,22 53,42 66,56 55,76 60,96"
+              fill="none"
+              stroke="#fdfaf5"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
         <h2 id="titulo-final">Fim de Jogo!</h2>
         <p id="resumo-final"></p>
         <div class="placar-final">
