@@ -17,12 +17,12 @@
         </div>
 
         <div class="controles-topo">
-          <div class="status-item" aria-label="Rodada atual">
+          <div id="box-rodada" class="status-item" aria-label="Rodada atual">
             <span class="rotulo">Desafio</span>
             <strong id="texto-rodada">1 / 6</strong>
           </div>
 
-          <div class="status-item" aria-label="Vidas restantes">
+          <div id="box-vidas" class="status-item" aria-label="Vidas restantes">
             <span class="rotulo">Vidas</span>
             <strong id="texto-vidas" class="coracoes">3 / 3 ❤️❤️❤️</strong>
           </div>
@@ -32,6 +32,12 @@
           </button>
         </div>
       </header>
+
+      <!-- Seletor de Modo de Jogo -->
+      <nav class="seletor-modo" aria-label="Escolha o modo de jogo">
+        <button id="btn-modo-desafios" class="btn-modo ativo" type="button">🧩 6 Desafios</button>
+        <button id="btn-modo-bot" class="btn-modo" type="button">🤖 Contra o Bot</button>
+      </nav>
 
       <!-- Área da missão e dica rápida -->
       <section class="painel-missao" aria-live="polite">
@@ -64,7 +70,6 @@
               stroke="#5c5c60"
               stroke-width="4"
             />
-            <!-- Rachadura no meio do coração cinza -->
             <polyline
               points="60,22 53,42 66,56 55,76 60,96"
               fill="none"
