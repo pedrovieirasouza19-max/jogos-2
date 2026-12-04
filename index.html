@@ -1,322 +1,71 @@
-/* Variáveis de cores para o tema claro (padrão) e tema escuro */
-:root {
-  --madeira-fundo: #8b5a2b;
-  --madeira-borda: #5c3a18;
-  --madeira-detalhe: rgba(45, 25, 10, 0.14);
-  --cartao-bg: #fdfaf5;
-  --cartao-texto: #2b2118;
-  --texto-suave: #5f4e3e;
-  --borda-suave: #dfd3c3;
-  --casa-clara: #f0d9b5;
-  --casa-escura: #b58863;
-  --casa-selecionada: #f6f669;
-  --casa-destino: rgba(76, 175, 80, 0.45);
-  --destaque-primario: #2e7d32;
-  --destaque-primario-hover: #1b5e20;
-  --badge-bg: #efe3d0;
-  --acerto-bg: #e8f5e9;
-  --acerto-borda: #2e7d32;
-  --erro-bg: #ffebee;
-  --erro-borda: #c62828;
-}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xadrez Lógico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="tema-claro">
+  <main class="mesa-madeira">
+    <section class="cartao-jogo" aria-label="Área principal do jogo Xadrez Lógico">
+      <!-- Cabeçalho com título, rank atual, vidas e botão de tema -->
+      <header class="cabecalho">
+        <div class="titulo-area">
+          <h1>Xadrez Lógico</h1>
+          <span id="badge-rank" class="badge-rank" aria-live="polite">Rank: Aprendiz</span>
+        </div>
 
-body.tema-escuro {
-  --madeira-fundo: #3d2614;
-  --madeira-borda: #241509;
-  --madeira-detalhe: rgba(0, 0, 0, 0.25);
-  --cartao-bg: #1e1b18;
-  --cartao-texto: #f5efe6;
-  --texto-suave: #c7b9a8;
-  --borda-suave: #3b332c;
-  --casa-clara: #d7c09e;
-  --casa-escura: #8c6239;
-  --casa-selecionada: #d4d442;
-  --casa-destino: rgba(102, 187, 106, 0.55);
-  --destaque-primario: #43a047;
-  --destaque-primario-hover: #2e7d32;
-  --badge-bg: #332a22;
-  --acerto-bg: #1b3320;
-  --acerto-borda: #66bb6a;
-  --erro-bg: #3b1c1e;
-  --erro-borda: #ef5350;
-}
+        <div class="controles-topo">
+          <div class="status-item" aria-label="Rodada atual">
+            <span class="rotulo">Desafio</span>
+            <strong id="texto-rodada">1 / 6</strong>
+          </div>
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+          <div class="status-item" aria-label="Vidas restantes">
+            <span class="rotulo">Vidas</span>
+            <strong id="texto-vidas" class="coracoes">❤️❤️❤️</strong>
+          </div>
 
-body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--madeira-fundo);
-  /* Textura simples de mesa de madeira feita apenas com CSS puro */
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent,
-    transparent 38px,
-    var(--madeira-detalhe) 39px,
-    var(--madeira-detalhe) 42px
-  );
-  color: var(--cartao-texto);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 12px;
-}
+          <button id="btn-tema" class="btn-secundario" type="button" aria-label="Alternar tema claro e escuro">
+            🌓 Tema
+          </button>
+        </div>
+      </header>
 
-.mesa-madeira {
-  width: 100%;
-  max-width: 680px;
-}
+      <!-- Área da missão e dica rápida -->
+      <section class="painel-missao" aria-live="polite">
+        <h2 id="titulo-desafio">Carregando desafio...</h2>
+        <p id="descricao-desafio">Prepare-se para mover as peças brancas.</p>
+        <p id="dica-movimento" class="dica-movimento">💡 Dica de movimento aparecerá aqui.</p>
+      </section>
 
-.cartao-jogo {
-  background-color: var(--cartao-bg);
-  border: 3px solid var(--madeira-borda);
-  border-radius: 16px;
-  padding: 16px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
+      <!-- Tabuleiro 8x8 centralizado sobre a mesa -->
+      <div class="moldura-tabuleiro">
+        <div id="tabuleiro" class="tabuleiro" role="grid" aria-label="Tabuleiro de xadrez 8 por 8">
+          <!-- As 64 casas serão criadas automaticamente pelo JavaScript -->
+        </div>
+      </div>
 
-/* Cabeçalho */
-.cabecalho {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  border-bottom: 2px solid var(--borda-suave);
-  padding-bottom: 12px;
-}
+      <!-- Caixa de explicação após cada jogada -->
+      <section id="caixa-feedback" class="caixa-feedback oculto" aria-live="assertive">
+        <p id="texto-feedback"></p>
+        <button id="btn-proximo" class="btn-principal" type="button">Próximo Desafio</button>
+      </section>
 
-.titulo-area {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
+      <!-- Tela final de vitória ou derrota -->
+      <section id="tela-final" class="tela-final oculto" aria-live="polite">
+        <h2 id="titulo-final">Fim de Jogo!</h2>
+        <p id="resumo-final"></p>
+        <div class="placar-final">
+          <p><strong>Patente alcançada:</strong> <span id="rank-final">Aprendiz</span></p>
+          <p><strong>Pontuação:</strong> <span id="pontos-final">0</span> pontos</p>
+        </div>
+        <button id="btn-reiniciar" class="btn-principal" type="button">Jogar Novamente</button>
+      </section>
+    </section>
+  </main>
 
-.titulo-area h1 {
-  font-size: 1.35rem;
-  line-height: 1.2;
-}
-
-.badge-rank {
-  display: inline-block;
-  background-color: var(--badge-bg);
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  width: fit-content;
-}
-
-.controles-topo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.status-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: var(--badge-bg);
-  padding: 4px 10px;
-  border-radius: 8px;
-  min-width: 72px;
-}
-
-.rotulo {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  color: var(--texto-suave);
-  font-weight: 700;
-}
-
-.coracoes {
-  letter-spacing: 2px;
-  font-size: 0.95rem;
-}
-
-/* Botões com no mínimo 44px de altura e largura para toque fácil no celular */
-button {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  border: none;
-  transition: transform 0.1s ease, background-color 0.2s ease;
-}
-
-button:active {
-  transform: scale(0.97);
-}
-
-.btn-secundario {
-  background-color: var(--badge-bg);
-  color: var(--cartao-texto);
-  border: 1px solid var(--borda-suave);
-}
-
-.btn-principal {
-  background-color: var(--destaque-primario);
-  color: #ffffff;
-  width: 100%;
-  margin-top: 8px;
-}
-
-.btn-principal:hover {
-  background-color: var(--destaque-primario-hover);
-}
-
-/* Painel de missão */
-.painel-missao {
-  background-color: var(--badge-bg);
-  padding: 12px;
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.painel-missao h2 {
-  font-size: 1.05rem;
-}
-
-.painel-missao p {
-  font-size: 0.92rem;
-  line-height: 1.4;
-}
-
-.dica-movimento {
-  color: var(--texto-suave);
-  font-style: italic;
-  font-size: 0.86rem;
-}
-
-/* Tabuleiro 8x8 */
-.moldura-tabuleiro {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.tabuleiro {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  width: 100%;
-  max-width: 420px;
-  aspect-ratio: 1 / 1;
-  border: 6px solid var(--madeira-borda);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-}
-
-.casa {
-  min-width: 44px;
-  min-height: 44px;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border-radius: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: clamp(1.5rem, 6vw, 2.2rem);
-  user-select: none;
-  position: relative;
-}
-
-.casa-clara {
-  background-color: var(--casa-clara);
-}
-
-.casa-escura {
-  background-color: var(--casa-escura);
-}
-
-.casa-selecionada {
-  background-color: var(--casa-selecionada) !important;
-  outline: 3px solid #2e7d32;
-  outline-offset: -3px;
-}
-
-/* Destaca visualmente as peças brancas (do jogador) e pretas (do oponente) */
-.peca-branca {
-  color: #ffffff;
-  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85), 0 0 2px #000000;
-}
-
-.peca-preta {
-  color: #1a1410;
-  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4);
-}
-
-/* Feedback após cada lance */
-.caixa-feedback {
-  padding: 12px;
-  border-radius: 12px;
-  border: 2px solid var(--borda-suave);
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-.caixa-feedback.acerto {
-  background-color: var(--acerto-bg);
-  border-color: var(--acerto-borda);
-}
-
-.caixa-feedback.erro {
-  background-color: var(--erro-bg);
-  border-color: var(--erro-borda);
-}
-
-/* Tela final */
-.tela-final {
-  text-align: center;
-  padding: 16px;
-  background-color: var(--badge-bg);
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.placar-final {
-  background-color: var(--cartao-bg);
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid var(--borda-suave);
-}
-
-.oculto {
-  display: none !important;
-}
-
-/* Respeita a preferência do sistema operacional por menos animação */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
-/* Ajuste para telas bem pequenas de celular */
-@media (max-width: 400px) {
-  .cartao-jogo {
-    padding: 10px;
-  }
-  .casa {
-    min-width: 36px;
-    min-height: 36px;
-  }
-}
+  <script src="game.js"></script>
+</body>
+</html>
