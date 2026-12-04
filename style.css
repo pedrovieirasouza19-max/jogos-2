@@ -288,10 +288,19 @@ button:active {
   border-radius: 12px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
 }
 
+.imagem-derrota {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
 .placar-final {
+  width: 100%;
   background-color: var(--cartao-bg);
   padding: 10px;
   border-radius: 8px;
