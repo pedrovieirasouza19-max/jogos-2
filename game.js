@@ -174,16 +174,17 @@ btnTemaEl.addEventListener("click", () => {
   aplicarTema(estaEscuro ? "claro" : "escuro");
 });
 
-// Atualiza o cabeçalho (rank, rodada e corações)
+// Atualiza o cabeçalho (rank, rodada e corações com contador numérico)
 function atualizarCabecalho() {
   const patenteAtual = PATENTES[Math.min(acertos, PATENTES.length - 1)];
   badgeRankEl.textContent = "Rank: " + patenteAtual;
   textoRodadaEl.textContent = `${indiceDesafio + 1} / ${DESAFIOS.length}`;
 
-  // Mostra corações cheios para vidas restantes e quebrados para vidas perdidas
-  const cheios = "❤️".repeat(Math.max(0, vidas));
-  const vazios = "🖤".repeat(Math.max(0, 3 - vidas));
-  textoVidasEl.textContent = cheios + vazios;
+  // Mostra o número de vidas restantes (3 / 3 -> 2 / 3 -> 1 / 3 -> 0 / 3) e os corações
+  const vidasAtuais = Math.max(0, vidas);
+  const cheios = "❤️".repeat(vidasAtuais);
+  const vazios = "🖤".repeat(3 - vidasAtuais);
+  textoVidasEl.textContent = `${vidasAtuais} / 3 ${cheios}${vazios}`;
 }
 
 // Procura se existe alguma peça em uma casa específica
@@ -268,14 +269,21 @@ function aoClicarNaCasa(linha, coluna) {
     return;
   }
 
-  // Se ainda não selecionou nenhuma peça branca, avisa de forma amigável
+  // Se ainda não selecionou nenhuma peça branca, avisa de forma amigável sem tirar vida
   if (!casaSelecionada) {
     mostrarFeedback(
       false,
       "Primeiro clique em uma das suas peças brancas para selecioná-la, e depois clique na casa para onde quer movê-la."
     );
-    aguardandoProximo = false; // Permite tentar de novo sem gastar vida
+    aguardandoProximo = false;
     btnProximoEl.classList.add("oculto");
+    return;
+  }
+
+  // Se o jogador clicou na mesma peça já selecionada, apenas desmarca sem gastar vida
+  if (casaSelecionada.linha === linha && casaSelecionada.coluna === coluna) {
+    casaSelecionada = null;
+    desenharTabuleiro();
     return;
   }
 
@@ -314,8 +322,8 @@ function aoClicarNaCasa(linha, coluna) {
       indiceDesafio + 1 < DESAFIOS.length ? "Próximo Desafio" : "Ver Resultado Final";
     mostrarFeedback(true, desafio.explicacaoAcerto);
   } else {
-    // Jogada errada: perde 1 coração e recebe explicação educativa
-    vidas -= 1;
+    // Jogada errada: perde 1 vida (de 3 para 2, de 2 para 1, de 1 para 0) e recebe explicação educativa
+    vidas = Math.max(0, vidas - 1);
     casaSelecionada = null;
     atualizarCabecalho();
     desenharTabuleiro();
@@ -324,11 +332,12 @@ function aoClicarNaCasa(linha, coluna) {
       aguardandoProximo = true;
       btnProximoEl.classList.remove("oculto");
       btnProximoEl.textContent = "Ver Resultado Final";
-      mostrarFeedback(false, desafio.explicacaoErro + " Você ficou sem corações!");
+      mostrarFeedback(false, desafio.explicacaoErro + " Você perdeu todas as suas 3 vidas!");
     } else {
       aguardandoProximo = false;
       btnProximoEl.classList.add("oculto");
-      mostrarFeedback(false, desafio.explicacaoErro + " Tente outra jogada!");
+      const textoRestante = vidas === 1 ? "Resta apenas 1 vida!" : `Restam ${vidas} vidas!`;
+      mostrarFeedback(false, `${desafio.explicacaoErro} Você perdeu 1 vida (${textoRestante})`);
     }
   }
 }
@@ -366,7 +375,7 @@ function finalizarJogo() {
     resumoFinalEl.textContent =
       "Você analisou os riscos, previu as consequências e completou os desafios do tabuleiro.";
   } else {
-    tituloFinalEl.textContent = "Fim de Jogo — Seus corações acabaram!";
+    tituloFinalEl.textContent = "Fim de Jogo — Suas vidas acabaram!";
     resumoFinalEl.textContent =
       "No xadrez, cada erro ensina uma nova estratégia. Tente novamente para subir ainda mais de rank!";
   }
