@@ -145,6 +145,7 @@ const caixaFeedbackEl = document.getElementById("caixa-feedback");
 const textoFeedbackEl = document.getElementById("texto-feedback");
 const btnProximoEl = document.getElementById("btn-proximo");
 const telaFinalEl = document.getElementById("tela-final");
+const imagemCoracaoCinzaEl = document.getElementById("imagem-coracao-cinza");
 const tituloFinalEl = document.getElementById("titulo-final");
 const resumoFinalEl = document.getElementById("resumo-final");
 const rankFinalEl = document.getElementById("rank-final");
@@ -183,7 +184,7 @@ function atualizarCabecalho() {
   // Mostra o número de vidas restantes (3 / 3 -> 2 / 3 -> 1 / 3 -> 0 / 3) e os corações
   const vidasAtuais = Math.max(0, vidas);
   const cheios = "❤️".repeat(vidasAtuais);
-  const vazios = "🖤".repeat(3 - vidasAtuais);
+  const vazios = "🩶".repeat(3 - vidasAtuais);
   textoVidasEl.textContent = `${vidasAtuais} / 3 ${cheios}${vazios}`;
 }
 
@@ -245,6 +246,7 @@ function carregarDesafio() {
   caixaFeedbackEl.classList.add("oculto");
   caixaFeedbackEl.classList.remove("acerto", "erro");
   telaFinalEl.classList.add("oculto");
+  imagemCoracaoCinzaEl.classList.add("oculto");
   tabuleiroEl.parentElement.classList.remove("oculto");
 
   const desafio = DESAFIOS[indiceDesafio];
@@ -371,10 +373,12 @@ function finalizarJogo() {
   const tempoEmMs = Date.now() - tempoInicio;
 
   if (vidas > 0) {
+    imagemCoracaoCinzaEl.classList.add("oculto");
     tituloFinalEl.textContent = "Parabéns! Você venceu o Xadrez Lógico!";
     resumoFinalEl.textContent =
       "Você analisou os riscos, previu as consequências e completou os desafios do tabuleiro.";
   } else {
+    imagemCoracaoCinzaEl.classList.remove("oculto");
     tituloFinalEl.textContent = "Fim de Jogo — Suas vidas acabaram!";
     resumoFinalEl.textContent =
       "No xadrez, cada erro ensina uma nova estratégia. Tente novamente para subir ainda mais de rank!";
